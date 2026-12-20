@@ -214,12 +214,7 @@ function comprobarScrollParaCargar() {
     }
 }
 
-// Activar el desplazamiento
-window.addEventListener(
-    'scroll',
-    comprobarScrollParaCargar,
-    { passive: true }
-);
+window.addEventListener('scroll', ajustarImagenAlScroll);
 
 // Primera carga: solamente 6 fotografías
 cargarSiguienteGrupo();
