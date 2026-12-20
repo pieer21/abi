@@ -107,7 +107,7 @@
         <div class="modal-contenido">
             <button class="modal-cerrar">&times;</button>
             <h2 class="modal-titulo">Para FABIANA ❤️‍🩹 </h2>
-            <img src="https://i.pinimg.com/236x/1a/65/4f/1a654f7eeb74809150e4881e967ccb3a.jpg" alt="Ramo de girasoles" class="modal-ramo">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuabr2eeIgBb6WO4jf5NMs0gxk7i1GtnixI8DvAOUGOEQv8nDpaa4PIvw&s=10" alt="Ramo de girasoles" class="modal-ramo">
             <p class="mensaje">
                 Hoy celebramos tu vida y todo lo bonito que aportas a quienes te rodeamos. 
                 Que esta torta sea solo un pequeño detalle para endulzar tu día y recordarte 
@@ -205,15 +205,11 @@ function comprobarScrollParaCargar() {
 
     if (fotosCargadas >= fotosFondo.length) return;
 
-    const altoFila = window.innerHeight * 0.5;
+    const cercaDelFinal =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 600;
 
-    const filasCargadas = Math.ceil(fotosCargadas / 3);
-
-    const puntoCarga =
-        (filasCargadas * altoFila) -
-        (window.innerHeight * 0.3);
-
-    if (window.scrollY >= puntoCarga) {
+    if (cercaDelFinal) {
         cargarSiguienteGrupo();
     }
 }
