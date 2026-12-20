@@ -205,16 +205,25 @@ function comprobarScrollParaCargar() {
 
     if (fotosCargadas >= fotosFondo.length) return;
 
-    const cercaDelFinal =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 600;
+    const altoFila = window.innerHeight * 0.5;
 
-    if (cercaDelFinal) {
+    const filasCargadas = Math.ceil(fotosCargadas / 3);
+
+    const puntoCarga =
+        (filasCargadas * altoFila) -
+        (window.innerHeight * 0.3);
+
+    if (window.scrollY >= puntoCarga) {
         cargarSiguienteGrupo();
     }
 }
 
-window.addEventListener('scroll', ajustarImagenAlScroll);
+// Activar el desplazamiento
+window.addEventListener(
+    'scroll',
+    comprobarScrollParaCargar,
+    { passive: true }
+);
 
 // Primera carga: solamente 6 fotografías
 cargarSiguienteGrupo();
