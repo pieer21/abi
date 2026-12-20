@@ -545,37 +545,19 @@ body::before {
 }
 
 @media (max-width: 768px) {
-    .contenedor-principal {
-        padding: 1.5rem;
-    }
-
-    .final {
-        padding: 3rem 2rem;
-    }
-
-    .decoracion {
-        font-size: 5rem;
-    }
-
-    .flor-interactiva {
-        bottom: 1.5rem;
-        left: 1.5rem;
-    }
-
-    .modal-contenido {
-        padding: 2rem 1.5rem;
-    }
-
-    .modal-titulo {
-        font-size: 2rem;
-    }
-
-    .modal-ramo {
-        max-width: 250px;
-    }
-    
     .imagen-fondo {
-        background-position: center 40%;
+        column-count: 2;
+        column-gap: 8px;
+        padding: 8px;
+        width: 100%;
+    }
+
+    .foto-fondo {
+        width: 100%;
+        height: auto;
+        margin-bottom: 8px;
+        break-inside: avoid;
+        border-radius: 8px;
     }
 }
 
